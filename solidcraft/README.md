@@ -3,8 +3,8 @@
 The whole machine modelled in [SolidCraft](https://github.com/tangency-labs/solidcraft), an open source CAD program. No Fusion file is needed.
 
 - `TP-100 terraPen A2 assembly.sc`: the assembly. It links to `parts/` and `bought/`, so keep the folders together.
-- `parts/`: 34 terraPen parts. Each holds its sketches, features and drawing.
-- `bought/`: 42 bought parts and screws, rebuilt from the sizes in `terraPenA2.step` or from standard sizes.
+- `parts/`: 35 terraPen parts. Each holds its sketches, features and drawing.
+- `bought/`: bought parts, screws, belts, energy chain, electronics and leads, rebuilt from the sizes in `terraPenA2.step` or from standard sizes.
 - `tools/`: printed assembly aids, each with an STL:
   - TP-161 Pulley alignment gauge: sets the pulley heights
   - TP-162 Rail alignment jig: centres an MGN9 rail on a 2020 extrusion
@@ -27,7 +27,11 @@ The assembly has three sliding joints, limited to the travel the parts allow:
 | X axis (carriage) | -96 to +510 mm | 606 mm |
 | Z axis (pen holder) | -11.9 to +7.3 mm | 19 mm |
 
-This is how far the parts can slide before they touch, not the plotting area. Drive a joint to move one axis, or play the motion study "Travel and circle". The belts are not modelled, so the pulleys do not turn. The pen lift spring does not stretch.
+This is how far the printed parts can slide before they touch, not the plotting area. Drive a joint to move one axis, or play the motion study "Travel and circle".
+
+The belts and energy chains follow. SolidCraft moves rigid parts, so each belt run and chain run is made of short overlapping pieces that spread out and close up, like a telescope. The joints called "X axis follower" and "Y axis follower" do this. Leave them alone and drive the three axis joints. The pulleys and idlers don't turn, and the pen lift spring doesn't stretch.
+
+The overlapping pieces are left out of the parts list. BP-79 (belt) and BP-60 (energy chain) stand in for them, with a length to buy.
 
 ## How closely each part matches
 
@@ -68,16 +72,21 @@ Each part was compared with the file it was rebuilt from. "Difference" is the vo
 | TP-142 | Electronics cover | `terraPenA2.step` | 0.0% |
 | TP-143 | Power box | `terraPenA2.step` | 0.02% |
 | TP-144 | Power box back | `terraPenA2.step` | 0.14% |
+| TP-145 | Cable cap | `Cable Cap for Extrusion.stl` | 0.0% |
 | TP-151 | Bed | `terraPenA2.step`, widened to 783 mm to match `tP_Bed_Profile_Revised.dxf` | - |
 
 ## Simplified or missing
 
 - The three-lobed screw holes are plain 2.5 mm round holes. Test one before printing a full set.
 - The 0.3 mm edge chamfers are left out.
-- The endstops and the controller board are simple outlines. Threads are plain holes.
-- The spring, energy chain ends, rubber bungs, hole caps and nyloc nut are simple outlines. Check the chain ends against real ones.
-- Belts, wiring, the chain links, inserts, standoffs and the belt clamp screws are not modelled.
-- The Z-axis add-on board, power switch, trunking and cable cap are not modelled.
+- The controller, Z add-on, drivers, endstops, power switch, power socket, energy chain, spring, bungs, caps and inserts are simple outlines. Threads are plain holes. Check them against real ones.
+- The belts have no teeth.
+- Leads show where each cable runs, not its exact length. Plugs, cable ties and the cut-outs in the trunking are left out, so leads pass through the trunking walls.
+- The trunking layout is worked out from the build guide.
+- Belt clamp and tensioner positions are worked out from the parts, not from the original CAD. The two tensioner screws are drawn as M3 x 12. Check the length against a real one.
+- The standoffs are drawn at 18 and 16 mm, as in the bill of materials. In this model they stop about 8 mm short of the tray cover. Check against a real machine.
+- At the left end of the X travel the X chain is all curl, with no straight length left at the carriage. The real one just makes it round too.
+- The X beam-break tab is not modelled.
 - The four rail screws per rail and three of the four chain supports are spaced evenly. The original CAD doesn't fix those positions.
 - The energy chain nut is near the back right leg, 520 mm from the front of its extrusion. That distance is an estimate.
 - The tool carriage has no holes for its energy chain end. The assembly shows the screws where the holes need to go.
@@ -85,9 +94,8 @@ Each part was compared with the file it was rebuilt from. "Difference" is the vo
 - The rubber foot has a shallower recess than the original CAD, so that an M3 x 16 screw reaches the nut.
 - The Y rails use the standard 20 mm hole spacing. The original CAD had 27 mm.
 - The legs are 50 mm, as built. `terraPenA2.step` still shows 55 mm.
-- The spare bung, belt clamps and tensioner sit in front of the machine. Their real positions were not in the original CAD.
+- The spare 12 mm bung sits in front of the machine.
 - NEMA17 bodies are assumed to be 40 mm long.
-- The assembly shows one of each terraPen part. Check quantities against the BOM.
 - The Y rails sit 1 mm into the extrusion, as they did in the original CAD.
 
 ## Before making parts from the drawings
